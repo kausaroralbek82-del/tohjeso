@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Planets</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: 
+        #000000;
+        color: white;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 50px;
+        border-bottom: 1px solid #222;
+      }
+
+      nav a {
+        margin-left: 20px;
+        cursor: pointer;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: violet;
+      }
+
+      .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 60px;
+      }
+
+      .planet-image {
+        width: 350px;
+        height: 350px;
+        object-fit: contain;
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .info {
+        max-width: 500px;
+      }
+
+      .info h1 {
+        font-size: 60px;
+        margin: 0;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 60px;
+        padding: 0 60px;
+      }
+
+      .stat-box {
+        border: 1px solid #333;
+        padding: 20px;
+        width: 20%;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h2>THE PLANETS</h2>
+      <nav>
+        <a onclick="loadPlanet('mercury')">Mercury</a>
+        <a onclick="loadPlanet('venus')">Venus</a>
+        <a onclick="loadPlanet('earth')">Earth</a>
+        <a onclick="loadPlanet('mars')">Mars</a>
+        <a onclick="loadPlanet('jupiter')">Jupiter</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <img id="planet-image" class="planet-image" src="" alt="planet" />
+      <div class="info">
+        <h1 id="planet-name">Earth</h1>
+        <p id="planet-description"></p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h4>Gravity</h4>
+        <p id="gravity">-</p>
+      </div>
+      <div class="stat-box">
+        <h4>Mean Radius</h4>
+        <p id="radius">-</p>
+      </div>
+      <div class="stat-box">
+        <h4>Density</h4>
+        <p id="density">-</p>
+      </div>
+      <div class="stat-box">
+        <h4>Escape Velocity</h4>
+        <p id="escape">-</p>
+      </div>
+    </div>
+
+    <script>
+      const planetsData = {
+        mercury: {
+          name: "Mercury",
+          gravity: "3.7 m/s²",
+          radius: "2439 km",
+          density: "5.43 g/cm³",
+          escape: "4.3 km/s",
+        },
+        venus: {
+          name: "Venus",
+          gravity: "8.87 m/s²",
+          radius: "6051 km",
+          density: "5.24 g/cm³",
+          escape: "10.4 km/s",
+        },
+        earth: {
+          name: "Earth",
+          gravity: "9.8 m/s²",
+          radius: "6371 km",
+          density: "5.51 g/cm³",
+          escape: "11.2 km/s",
+        },
+        mars: {
+          name: "Mars",
+          gravity: "3.71 m/s²",
+          radius: "3389 km",
+          density: "3.93 g/cm³",
+          escape: "5.0 km/s",
+        },
+        jupiter: {
+          name: "Jupiter",
+          gravity: "24.79 m/s²",
+          radius: "69911 km",
+          density: "1.33 g/cm³",
+          escape: "59.5 km/s",
+        },
+      };
+
+      const planetImages = {
+        mercury: "https://space-facts.com/wp-content/uploads/mercury.png",
+        venus: "https://space-facts.com/wp-content/uploads/venus.png",
+        earth: "https://space-facts.com/wp-content/uploads/earth.png",
+        mars: "https://space-facts.com/wp-content/uploads/mars.png",
+        jupiter: "https://space-facts.com/wp-content/uploads/jupiter.png",
+      };
+
+      function loadPlanet(name) {
+        const data = planetsData[name];
+
+        document.getElementById("planet-name").innerText = data.name;
+        document.getElementById("planet-description").innerText =
+          `${data.name} has gravity ${data.gravity} and density ${data.density}.`;
+
+        document.getElementById("gravity").innerText = data.gravity;
+        document.getElementById("radius").innerText = data.radius;
+        document.getElementById("density").innerText = data.density;
+        document.getElementById("escape").innerText = data.escape;
+
+        document.getElementById("planet-image").src = planetImages[name];
+      }
+
+      loadPlanet("earth");
+    </script>
+  </body>
+</html>

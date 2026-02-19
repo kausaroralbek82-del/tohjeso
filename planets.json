@@ -1,0 +1,37 @@
+{
+  "mercury": {
+    "name": "Mercury",
+    "gravity": "3.7 m/s²",
+    "radius": "2439 km",
+    "density": "5.43 g/cm³",
+    "escape": "4.3 km/s"
+  },
+  "venus": {
+    "name": "Venus",
+    "gravity": "8.87 m/s²",
+    "radius": "6051 km",
+    "density": "5.24 g/cm³",
+    "escape": "10.4 km/s"
+  },
+  "earth": {
+    "name": "Earth",
+    "gravity": "9.8 m/s²",
+    "radius": "6371 km",
+    "density": "5.51 g/cm³",
+    "escape": "11.2 km/s"
+  },
+  "mars": {
+    "name": "Mars",
+    "gravity": "3.71 m/s²",
+    "radius": "3389 km",
+    "density": "3.93 g/cm³",
+    "escape": "5.0 km/s"
+  },
+  "jupiter": {
+    "name": "Jupiter",
+    "gravity": "24.79 m/s²",
+    "radius": "69911 km",
+    "density": "1.33 g/cm³",
+    "escape": "59.5 km/s"
+  }
+}
